@@ -7,12 +7,12 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="loader" id="loader">
     <div class="spinner"></div>
-    <p>Memuat TemuTrip...</p>
+    <p>Finding your next adventure…</p>
   </div>
 
   <div class="page-shell" id="pageShell">
@@ -21,7 +21,7 @@
         <span class="brand-mark">T</span>
         <div>
           <p class="brand-label">TemuTrip</p>
-          <p class="brand-subtitle">Travel recommendation app</p>
+          <p class="brand-subtitle">Discover Indonesia’s Hidden Beauty</p>
         </div>
       </div>
       <div class="top-controls">
@@ -158,6 +158,64 @@
           <div><strong>Harga Tiket</strong><p id="modalPrice"></p></div>
           <div><strong>Kuliner</strong><p id="modalFoods"></p></div>
         </div>
+        <!-- SECTION KULINER TERDEKAT -->
+
+<div class="food-section">
+  <h3>Kuliner Terdekat</h3>
+
+  <div id="foodContainer" class="food-container">
+
+```
+<div class="food-card">
+  <h4 id="foodName1">Nama Tempat Makan</h4>
+
+  <p>
+    <strong>Menu:</strong>
+    <span id="foodMenu1">Menu khas daerah</span>
+  </p>
+
+  <p>
+    <strong>Alamat:</strong>
+    <span id="foodAddress1">Alamat kuliner</span>
+  </p>
+
+  <a
+    id="foodMaps1"
+    href="#"
+    target="_blank"
+    class="btn btn-primary food-map-btn"
+  >
+    Buka Google Maps
+  </a>
+</div>
+
+<div class="food-card">
+  <h4 id="foodName2">Nama Tempat Makan</h4>
+
+  <p>
+    <strong>Menu:</strong>
+    <span id="foodMenu2">Menu khas daerah</span>
+  </p>
+
+  <p>
+    <strong>Alamat:</strong>
+    <span id="foodAddress2">Alamat kuliner</span>
+  </p>
+
+  <a
+    id="foodMaps2"
+    href="#"
+    target="_blank"
+    class="btn btn-primary food-map-btn"
+  >
+    Buka Google Maps
+  </a>
+</div>
+```
+
+  </div>
+</div>
+
         <div class="modal-actions">
           <a id="modalMapLink" href="#" target="_blank" rel="noreferrer" class="btn btn-primary">Buka Google Maps</a>
           <button id="modalFavoriteButton" class="btn btn-secondary">Simpan Favorit</button>

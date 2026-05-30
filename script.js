@@ -1,15 +1,80 @@
 const appData = {
-  moods: ['Healing', 'Fun', 'Romantic', 'Adventure', 'Aesthetic', 'Culture'],
+  moods: ['All', 'Healing', 'Fun', 'Romantic', 'Adventure', 'Aesthetic', 'Education', 'Family', 'Culture', 'Nature'],
   islands: [
     {
-      name: 'Bali',
-      food: ['Ayam Betutu', 'Babi Guling', 'Nasi Campur Bali'],
+      name: 'Pulau Bali',
+      food: [{
+      name: "Warung Angel",
+      menu: "Ayam Betutu",
+      address: "Nusa Penida, Bali",
+      maps: "https://maps.google.com/?q=Warung+Angel+Bali"
+    }],
       destinations: [
-        { id: 'bali1', title: 'Pantai Nusa Dua', mood: 'Healing', rating: 4.8, desc: 'Pantai tenang dengan pasir putih dan air jernih.', address: 'Nusa Dua, Bali', hours: '06:00 - 19:00', price: 'Rp35.000', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80', gallery: ['https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=600&q=80'],  category: 'Beach' },
-        { id: 'bali2', title: 'Ubud Rice Terrace', mood: 'Aesthetic', rating: 4.9, desc: 'Sawah terasering hijau dengan suasana damai dan artistik.', address: 'Ubud, Bali', hours: '08:00 - 18:00', price: 'Rp25.000', image: 'https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=900&q=80', gallery: ['https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&fit=crop&w=600&q=80'], category: 'Nature' },
-        { id: 'bali3', title: 'Pura Tanah Lot', mood: 'Culture', rating: 4.7, desc: 'Ikon pura di atas batu karang dengan panorama matahari terbenam.', address: 'Beraban, Bali', hours: '07:00 - 19:00', price: 'Rp60.000', image: 'https://images.unsplash.com/photo-1534850336045-c6effa9d3f8a?auto=format&fit=crop&w=900&q=80', gallery: ['https://images.unsplash.com/photo-1534850336045-c6effa9d3f8a?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1509228627157-1f96f21e7bcc?auto=format&fit=crop&w=600&q=80'], category: 'Spiritual' },
-        { id: 'bali4', title: 'Campuhan Ridge Walk', mood: 'Healing', rating: 4.8, desc: 'Jalan pagi di bukit hijau dengan udara segar khas Ubud.', address: 'Ubud, Bali', hours: '06:00 - 17:00', price: 'Gratis', image: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80', gallery: ['https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1496483353456-90997957cf99?auto=format&fit=crop&w=600&q=80'], category: 'Walk' },
-        { id: 'bali5', title: 'Seminyak Sunset', mood: 'Fun', rating: 4.7, desc: 'Bar pantai dan sunset party cocok untuk suasana ceria.', address: 'Seminyak, Bali', hours: '16:00 - 01:00', price: 'Rp50.000', image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80', gallery: ['https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=600&q=80'], category: 'Beach Bar' }
+        { id: 'bali1', 
+          title: 'Diamond Beach', 
+          mood: ['All', 'Healing', 'Aesthetic', 'Nature', 'Adventure'], 
+          rating: 4.7, 
+          desc: 'Diamond Beach merupakan pantai eksotis yang terkenal dengan pasir putih lembut, air laut biru jernih, dan tebing tinggi yang menjulang indah di sekelilingnya. Keindahan alam yang masih asri menciptakan suasana tenang dan menyejukkan. Dari atas tebing, pengunjung dapat menikmati pemandangan samudra luas yang sangat memukau dan aesthetic. Tempat ini menjadi destinasi favorit untuk berfoto, menikmati sunrise, maupun sekadar merasakan pesona alam Nusa Penida yang menakjubkan.', 
+          address: 'Pejukutan, Kecamatan Nusa Penida, Kabupaten Klungkung, Bali.', 
+          hours: '06:00 - 18:00', 
+          price: 'Rp35.000', 
+          image: 'https://pin.it/6Yq0wCbuY', 
+          gallery: ['https://pin.it/6Yq0wCbuY', 'https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=600&q=80'],  
+          category: 'Beach' },
+        { id: 'bali2', 
+          title: 'Nuanu', 
+          mood: ['All', 'Culture', 'Aesthetic', 'Fun', 'Education'], 
+          rating: 4.4, desc: 'Nuanu Creative City merupakan destinasi modern dan aesthetic yang memadukan seni, alam, serta teknologi dalam satu kawasan unik di Bali. Tempat ini memiliki bangunan estetik, area hijau yang asri, serta berbagai spot menarik yang cocok untuk berfoto. Suasana tenang dengan sentuhan futuristik menjadikan Nuanu tempat yang sempurna untuk bersantai, menikmati karya seni, dan merasakan pengalaman wisata yang berbeda.', 
+          address: 'Beraban, Kecamatan Kediri, Kabupaten Tabanan, Bali.', 
+          hours: '08:00 - 23:00', 
+          price: 'Rp25.000', 
+          image: 'https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=900&q=80', 
+          gallery: ['https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&fit=crop&w=600&q=80'], 
+          category: 'Nature' },
+        { id: 'bali3', 
+          title: 'Pura Luhur Uluwatu', 
+          mood: ['All', 'Culture', 'Aesthetic', 'Healing', 'Education'], 
+          rating: 4.6, 
+          desc: 'Pura Luhur Uluwatu adalah salah satu pura paling ikonik di Bali yang berdiri megah di atas tebing tinggi menghadap Samudra Hindia. Tempat ini terkenal dengan pemandangan sunset yang dramatis, di mana langit jingga berpadu dengan deburan ombak di bawah tebing. Selain keindahan alamnya, suasana di sini terasa sakral dan tenang, mencerminkan kearifan budaya Bali yang masih terjaga. Saat sore hari, pengunjung juga bisa menikmati pertunjukan Tari Kecak yang menambah pengalaman menjadi lebih magis dan tak terlupakan.', 
+          address: 'Pecatu, Kecamatan Kuta Selatan, Kabupaten Badung, Bali.', 
+          hours: '07:00 - 19:00', 
+          price: 'Rp60.000', 
+          image: 'https://images.unsplash.com/photo-1534850336045-c6effa9d3f8a?auto=format&fit=crop&w=900&q=80', 
+          gallery: ['https://images.unsplash.com/photo-1534850336045-c6effa9d3f8a?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1509228627157-1f96f21e7bcc?auto=format&fit=crop&w=600&q=80'], 
+          category: 'Spiritual' },
+        { id: 'bali4', 
+          title: 'Kelingking Beach', 
+          mood: ['All', 'Healing', 'Aesthetic', 'Romantic', 'Adventure'], 
+          rating: 4.8, 
+          desc: 'Kelingking Beach adalah salah satu destinasi paling ikonik di Bali dengan tebing unik yang menyerupai bentuk T-Rex. Dari atas, kamu bisa menikmati pemandangan laut biru jernih yang kontras dengan pasir putih di bawahnya, menciptakan panorama yang super aesthetic. Tempat ini terkenal sebagai spot foto favorit karena keindahannya yang dramatis dan eksotis. Bagi yang suka tantangan, tersedia jalur trekking curam menuju pantai, memberikan pengalaman petualangan sekaligus keindahan alam yang tak terlupakan.', 
+          address: 'Ubud, Bali', 
+          hours: '06:00 - 17:00', 
+          price: 'Gratis', 
+          image: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80', 
+          gallery: ['https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1496483353456-90997957cf99?auto=format&fit=crop&w=600&q=80'], 
+          category: 'Walk' },
+        { id: 'bali5', 
+          title: 'Pantai Suluban', 
+          mood: ['All', 'Healing', 'Aesthetic', 'Romantic', 'Adventure'], 
+          rating: 4.7, 
+          desc: 'Bar pantai dan sunset party cocok untuk suasana ceria.', 
+          address: 'Seminyak, Bali', 
+          hours: '16:00 - 01:00', 
+          price: 'Rp50.000', 
+          image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80', 
+          gallery: ['https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=600&q=80'], 
+          category: 'Beach Bar' },
+        { id: 'bali6', 
+          title: 'Tegalalang Rice Terrace', 
+          mood: ['All', 'Healing', 'Aesthetic', 'Culture', 'Education'], 
+          rating: 4.5, 
+          desc: 'Tegalalang Rice Terrace adalah salah satu tempat wisata paling ikonik di Bali dengan pemandangan sawah yang indah dan khas. Tempat ini terkenal karena keindahan alamnya yang menakjubkan dan suasana yang tenang, membuatnya menjadi destinasi yang sempurna untuk menikmati keindahan alam dan budaya Bali.', 
+          address: 'Tegalalang, Bali', 
+          hours: '06:00 - 17:00', 
+          price: 'Gratis', 
+          image: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80', 
+          gallery: ['https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1496483353456-90997957cf99?auto=format&fit=crop&w=600&q=80'], 
+          category: 'Walk'}
       ]
     },
     {
@@ -240,12 +305,24 @@ const createDestinationCard = destination => {
 
 const renderDestinations = () => {
   const query = state.searchQuery.trim().toLowerCase();
+
   const list = getAllDestinations().filter(dest => {
-    const matchesMood = dest.mood === state.selectedMood;
-    const matchesSearch = !query || dest.title.toLowerCase().includes(query) || dest.island.toLowerCase().includes(query);
+
+    const matchesMood =
+      state.selectedMood === 'All' ||
+      dest.mood.includes(state.selectedMood);
+
+    const matchesSearch =
+      !query ||
+      dest.title.toLowerCase().includes(query) ||
+      dest.island.toLowerCase().includes(query);
+
     return matchesMood && matchesSearch;
   });
-  selectors.destinationGrid.innerHTML = list.map(createDestinationCard).join('') || '<p class="empty-state">Tidak ada destinasi yang cocok. Coba kata kunci lain atau mood lain.</p>';
+
+  selectors.destinationGrid.innerHTML =
+    list.map(createDestinationCard).join('') ||
+    '<p class="empty-state">Tidak ada destinasi yang cocok.</p>';
 };
 
 const renderRecommendations = () => {
