@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TemuTrip — Explore Indonesia</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="loader" id="loader">
+    <div class="spinner"></div>
+    <p>Memuat TemuTrip...</p>
+  </div>
+
+  <div class="page-shell" id="pageShell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">T</span>
+        <div>
+          <p class="brand-label">TemuTrip</p>
+          <p class="brand-subtitle">Travel recommendation app</p>
+        </div>
+      </div>
+      <div class="top-controls">
+        <button id="darkModeToggle" class="icon-btn" aria-label="Toggle Dark Mode">🌙</button>
+        <button id="mobileMenuButton" class="mobile-menu-btn" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="site-nav" id="siteNav">
+      <a href="#" class="nav-link active" data-panel="homePanel">Beranda</a>
+      <a href="#" class="nav-link" data-panel="favoritePanel">Favorit</a>
+      <a href="#" class="nav-link" data-panel="profilePanel">Profil</a>
+    </nav>
+
+    <main class="main-layout">
+      <section class="panel" id="homePanel">
+        <div class="hero-card glass-card">
+          <div class="hero-copy">
+            <p class="eyebrow">Hi, Kamu!</p>
+            <h1>How is your mood today?</h1>
+            <p>Pilih mood-mu dan TemuTrip akan rekomendasikan destinasi terbaik di Indonesia.</p>
+          </div>
+          <div class="hero-actions">
+            <div class="mood-grid" id="moodButtons"></div>
+            <div class="search-panel glass-card search-card">
+              <input id="searchInput" type="search" placeholder="Cari pulau atau destinasi..." aria-label="Search destinations" />
+              <button id="searchButton" class="btn btn-primary">Cari</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="section-header">
+          <div>
+            <h2>Recommended For You</h2>
+            <p>Destinasi pilihan untuk mood dan petualanganmu.</p>
+          </div>
+          <div class="tag-pill">Mood-based travel</div>
+        </section>
+
+        <div class="recommend-grid" id="recommendations"></div>
+
+        <section class="section-header">
+          <div>
+            <h2>Popular Indonesian Islands</h2>
+            <p>Jelajahi 10 pulau dengan destinasi premium dan kuliner khas.</p>
+          </div>
+        </section>
+
+        <div class="destination-grid" id="destinationGrid"></div>
+      </section>
+
+      <section class="panel hidden" id="favoritePanel">
+        <div class="section-header">
+          <div>
+            <h2>Favorit</h2>
+            <p>Destinasi yang kamu simpan untuk perjalanan berikutnya.</p>
+          </div>
+        </div>
+        <div id="favoriteGrid" class="destination-grid"></div>
+        <div id="favoriteEmpty" class="empty-state hidden">
+          <p>Belum ada destinasi favorit. Temukan dan simpan favoritmu sekarang.</p>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="profilePanel">
+        <div class="profile-card glass-card">
+          <div>
+            <p class="eyebrow">Halo, Pelancong</p>
+            <h2 id="profileName">Nama Pengguna</h2>
+            <p id="profileEmail">email@contoh.com</p>
+          </div>
+          <div class="profile-stats">
+            <div>
+              <span id="profileHistoryCount">0</span>
+              <small>Riwayat Login</small>
+            </div>
+            <div>
+              <span id="profileFavoritesCount">0</span>
+              <small>Favorit</small>
+            </div>
+          </div>
+          <button id="logoutButton" class="btn btn-secondary">Logout</button>
+        </div>
+        <div class="history-card glass-card">
+          <h3>Riwayat Login</h3>
+          <ul id="loginHistoryList" class="history-list"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-card glass-card login-card">
+      <div class="auth-head">
+        <h1>Masuk ke TemuTrip</h1>
+        <p>Jelajahi destinasi terbaik Indonesia setelah login.</p>
+      </div>
+      <form id="loginForm">
+        <label>
+          <span>Username atau Email</span>
+          <input type="text" id="loginUsername" placeholder="Ketik username atau email" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="loginPassword" placeholder="Password rahasia" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-large">Login</button>
+      </form>
+      <p class="auth-note">Data login disimpan di browser untuk pengalaman cepat selanjutnya.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-backdrop hidden" id="detailModal">
+    <div class="modal-card glass-card">
+      <button class="modal-close" id="closeModal" aria-label="Tutup detail">×</button>
+      <div class="modal-hero" id="modalHero"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow" id="modalMood">Mood</p>
+            <h2 id="modalTitle">Destinasi</h2>
+            <p class="subtext" id="modalIsland">Pulau</p>
+          </div>
+          <div class="rating-badge" id="modalRating"></div>
+        </div>
+        <p id="modalDescription"></p>
+        <div class="detail-grid">
+          <div><strong>Alamat</strong><p id="modalAddress"></p></div>
+          <div><strong>Jam Buka</strong><p id="modalHours"></p></div>
+          <div><strong>Harga Tiket</strong><p id="modalPrice"></p></div>
+          <div><strong>Kuliner</strong><p id="modalFoods"></p></div>
+        </div>
+        <div class="modal-actions">
+          <a id="modalMapLink" href="#" target="_blank" rel="noreferrer" class="btn btn-primary">Buka Google Maps</a>
+          <button id="modalFavoriteButton" class="btn btn-secondary">Simpan Favorit</button>
+        </div>
+        <div class="gallery-grid" id="modalGallery"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
